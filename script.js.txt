@@ -1,0 +1,56 @@
+let bibleData = {};        // conterá os textos
+let readingPlan = {};      // conterá o plano de 1 ano
+
+// carregar dados
+fetch('bible.json')
+  .then(res => res.json())
+  .then(data => bibleData = data);
+
+fetch('reading-plan.json')
+  .then(res => res.json())
+  .then(plan => {
+    readingPlan = plan;
+    displayReadingPlan();
+  });
+
+// exibir plano de leitura
+function displayReadingPlan() {
+  const planList = document.getElementById('plan-list');
+  planList.innerHTML = '';
+  Object.keys(readingPlan).forEach(day => {
+    const li = document.createElement('li');
+    li.textContent = `Dia ${day}: ${readingPlan[day].join(', ')}`;
+    li.onclick = () => showVerse(readingPlan[day]);
+    planList.appendChild(li);
+  });
+}
+
+// exibir versículo
+function showVerse(verses) {
+  const display = document.getElementById('verse-display');
+  let text = '';
+  verses.forEach(v => {
+    if (bibleData[v.version] && bibleData[v.version][v.book] && bibleData[v.version][v.book][v.chapter]) {
+      text += `${v.book} ${v.chapter}:${v.verse} - ${bibleData[v.version][v.book][v.chapter][v.verse]}\n`;
+    }
+  });
+  display.textContent = text;
+}
+
+// pesquisa
+document.getElementById('search').addEventListener('input', e => {
+  const query = e.target.value.toLowerCase();
+  let results = '';
+  for (let version in bibleData) {
+    for (let book in bibleData[version]) {
+      for (let chapter in bibleData[version][book]) {
+        for (let verse in bibleData[version][book][chapter]) {
+          if (bibleData[version][book][chapter][verse].toLowerCase().includes(query)) {
+            results += `${book} ${chapter}:${verse} - ${bibleData[version][book][chapter][verse]}\n`;
+          }
+        }
+      }
+    }
+  }
+  document.getElementById('verse-display').textContent = results || 'Nenhum resultado encontrado';
+});

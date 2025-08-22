@@ -1,0 +1,10 @@
+{
+  "day1": ["Genesis 1"],
+  "day2": ["Genesis 2"],
+  "day3": ["Genesis 3"],
+  "day4": ["Exodus 1"],
+  "day5": ["Exodus 2"],
+  "day6": ["Genesis 1", "Genesis 2"],
+  "day7": ["Genesis 3", "Exodus 1"],
+  "day8": ["Exodus 2"]
+}

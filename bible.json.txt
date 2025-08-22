@@ -1,0 +1,24 @@
+{
+  "Genesis": {
+    "1": {
+      "1": "No princípio Deus criou os céus e a terra.",
+      "2": "A terra era sem forma e vazia; trevas cobriam a face do abismo, e o Espírito de Deus se movia sobre a face das águas.",
+      "3": "Disse Deus: Haja luz; e houve luz."
+    },
+    "2": {
+      "1": "Assim foram concluídos os céus e a terra, e todo o seu exército.",
+      "2": "E Deus abençoou o sétimo dia, e o santificou."
+    },
+    "3": {
+      "1": "Ora, a serpente era mais astuta que todos os animais do campo que o Senhor Deus tinha feito."
+    }
+  },
+  "Exodus": {
+    "1": {
+      "1": "Estes são os nomes dos filhos de Israel que entraram no Egito com Jacó."
+    },
+    "2": {
+      "1": "Um homem da casa de Levi casou-se com uma mulher da mesma tribo."
+    }
+  }
+}

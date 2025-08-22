@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bíblia Online - Fortaleza da Fé</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { font-family: 'Lora', serif; margin: 0; padding: 20px; background-color: #fdfcf6; color: #1a1a1a; }
+  h1 { text-align: center; margin-bottom: 20px; }
+  .container { max-width: 900px; margin: auto; }
+  select, button { padding: 8px 12px; margin: 5px; font-size: 16px; }
+  #verse-display { margin-top: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 8px; background-color: #fff; }
+  #plan-display { margin-top: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 8px; background-color: #fff; }
+  label { font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Bíblia Online - Fortaleza da Fé</h1>
+
+  <div id="search-section">
+    <label for="book">Livro:</label>
+    <select id="book"></select>
+
+    <label for="chapter">Capítulo:</label>
+    <select id="chapter"></select>
+
+    <label for="verse">Versículo:</label>
+    <select id="verse"></select>
+
+    <button id="show-verse">Mostrar Versículo</button>
+  </div>
+
+  <div id="verse-display">
+    <p>O versículo selecionado aparecerá aqui.</p>
+  </div>
+
+  <div id="plan-section">
+    <h2>📖 Plano de Leitura Diária (1 Ano)</h2>
+    <label for="day">Dia:</label>
+    <select id="day"></select>
+    <button id="show-plan">Mostrar Leitura do Dia</button>
+    <div id="plan-display">
+      <p>A leitura diária aparecerá aqui.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+let bibleData;
+let planData;
+
+// Carregar Bíblia
+fetch('bible.json')
+  .then(response => response.json())
+  .then(data => {
+      bibleData = data;
+      populateBooks();
+  });
+
+// Carregar Plano de Leitura
+fetch('reading-plan.json')
+  .then(response => response.json())
+  .then(data => {
+      planData = data;
+      populateDays();
+  });
+
+// Popular livros
+function populateBooks() {
+    const bookSelect = document.getElementById('book');
+    bookSelect.innerHTML = '<option value="">Selecione um livro</option>';
+    Object.keys(bibleData).forEach(book => {
+        const option = document.createElement('option');
+        option.value = book;
+        option.textContent = book;
+        bookSelect.appendChild(option);
+    });
+    bookSelect.addEventListener('change', populateChapters);
+}
+
+// Popular capítulos
+function populateChapters() {
+    const chapterSelect = document.getElementById('chapter');
+    const verseSelect = document.getElementById('verse');
+    chapterSelect.innerHTML = '<option value="">Selecione capítulo</option>';
+    verseSelect.innerHTML = '<option value="">Selecione versículo</option>';
+
+    const selectedBook = document.getElementById('book').value;
+    if(selectedBook) {
+        Object.keys(bibleData[selectedBook]).forEach(chap => {
+            const option = document.createElement('option');
+            option.value = chap;
+            option.textContent = chap;
+            chapterSelect.appendChild(option);
+        });
+        chapterSelect.addEventListener('change', populateVerses);
+    }
+}
+
+// Popular versículos
+function populateVerses() {
+    const verseSelect = document.getElementById('verse');
+    verseSelect.innerHTML = '<option value="">Selecione versículo</option>';
+
+    const selectedBook = document.getElementById('book').value;
+    const selectedChapter = document.getElementById('chapter').value;
+    if(selectedBook && selectedChapter) {
+        Object.keys(bibleData[selectedBook][selectedChapter]).forEach(verse => {
+            const option = document.createElement('option');
+            option.value = verse;
+            option.textContent = verse;
+            verseSelect.appendChild(option);
+        });
+    }
+}
+
+// Mostrar versículo
+document.getElementById('show-verse').addEventListener('click', () => {
+    const book = document.getElementById('book').value;
+    const chapter = document.getElementById('chapter').value;
+    const verse = document.getElementById('verse').value;
+    const display = document.getElementById('verse-display');
+    if(book && chapter && verse) {
+        display.innerHTML = `<p><strong>${book} ${chapter}:${verse}</strong> - ${bibleData[book][chapter][verse]}</p>`;
+    } else {
+        display.innerHTML = `<p>Selecione livro, capítulo e versículo.</p>`;
+    }
+});
+
+// Popular dias do plano
+function populateDays() {
+    const daySelect = document.getElementById('day');
+    daySelect.innerHTML = '<option value="">Selecione o dia</option>';
+    Object.keys(planData).forEach(day => {
+        const option = document.createElement('option');
+        option.value = day;
+        option.textContent = day.replace('day', 'Dia ');
+        daySelect.appendChild(option);
+    });
+}
+
+// Mostrar leitura do dia
+document.getElementById('show-plan').addEventListener('click', () => {
+    const day = document.getElementById('day').value;
+    const display = document.getElementById('plan-display');
+    if(day && planData[day]) {
+        display.innerHTML = `<p><strong>${day.replace('day','Dia ')}</strong>: ${planData[day].join(', ')}</p>`;
+    } else {
+        display.innerHTML = `<p>Selecione um dia válido.</p>`;
+    }
+});
+</script>
+
+</body>
+</html>
